@@ -6,6 +6,9 @@
 
 export const STATUS_ORDER = ['pending_approval', 'approved', 'finished', 'sent'];
 
+/** Main list default: every status except sent. */
+export const DEFAULT_LIST_STATUSES = STATUS_ORDER.filter((id) => id !== 'sent');
+
 const WORKFLOW = new Set(STATUS_ORDER);
 
 export const STATUS_LABELS = {
@@ -76,4 +79,17 @@ export function rowDisplayStatuses(orderId, orderStatus, items) {
 export function rowMatchesStatusFilter(orderId, orderStatus, items, shown) {
   if (!shown) return true;
   return rowDisplayStatuses(orderId, orderStatus, items).some((status) => shown.has(status));
+}
+
+/**
+ * Statuses applied on the home list.
+ * Sent-view + search shows every status; sent-view alone shows only sent;
+ * otherwise the column filter without sent.
+ */
+export function shownStatusesForList(shown, showSentOnly, searching = false) {
+  if (showSentOnly && searching) return new Set(STATUS_ORDER);
+  if (showSentOnly) return new Set(['sent']);
+  const next = new Set(shown || DEFAULT_LIST_STATUSES);
+  next.delete('sent');
+  return next;
 }

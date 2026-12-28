@@ -3040,8 +3040,14 @@ button.order-status-icon:disabled {
   flex: 0 0 auto;
   min-height: 0;
 }
-.identify-new-cta {
+.identify-home-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   align-self: center;
+}
+.identify-new-cta {
   min-width: min(280px, 100%);
   padding: 14px 28px;
   font-size: 1.15rem;
@@ -3051,6 +3057,40 @@ button.order-status-icon:disabled {
 }
 .identify-new-cta:hover:not(:disabled) {
   filter: brightness(1.05);
+}
+.identify-sent-toggle {
+  width: 52px;
+  min-width: 52px;
+  height: 52px;
+  min-height: 52px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6d4c41;
+  border-color: #cbb8ae;
+  background: #fff;
+  opacity: 0.55;
+}
+.identify-sent-toggle svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+.identify-sent-toggle:hover:not(:disabled) {
+  opacity: 0.85;
+  background: #f7f4ef;
+}
+.identify-sent-toggle.is-on {
+  opacity: 1;
+  color: #fff;
+  background: #6d4c41;
+  border-color: #6d4c41;
+  box-shadow: 0 0 0 2px color-mix(in srgb, #6d4c41 35%, transparent);
+}
+.identify-sent-toggle.is-on:hover:not(:disabled) {
+  opacity: 1;
+  filter: brightness(1.06);
+  background: #6d4c41;
 }
 .identify-orders-main {
   flex: 0 0 auto;

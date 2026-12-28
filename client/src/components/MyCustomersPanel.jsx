@@ -8,7 +8,8 @@ import {
   selectMyCustomer,
 } from '../storeApi.js';
 import { detectTextDir } from '../utils/textDirection.js';
-import { rowMatchesStatusFilter, STATUS_ORDER } from '../utils/orderStatus.js';
+import { rowMatchesStatusFilter } from '../utils/orderStatus.js';
+import useOrderListStatusFilter from '../utils/useOrderListStatusFilter.js';
 import ConfirmDialog from './ConfirmDialog.jsx';
 import BidiText from './BidiText.jsx';
 import OrderStatusCell from './OrderStatusCell.jsx';
@@ -40,6 +41,8 @@ export default function MyCustomersPanel({
   onOpenChange,
   showToggle = true,
   variant = 'default',
+  showSentOnly = false,
+  onShowSentOnlyChange,
 }) {
   const [internalOpen, setInternalOpen] = useState(false);
   const open = openProp !== undefined ? openProp : internalOpen;
@@ -53,7 +56,11 @@ export default function MyCustomersPanel({
   const [error, setError] = useState('');
   const [filter, setFilter] = useState('');
   const [orderNumberDir, setOrderNumberDir] = useState('asc'); // asc | desc
-  const [shownStatuses, setShownStatuses] = useState(() => new Set(STATUS_ORDER));
+  const { shownStatuses, toggleShownStatus } = useOrderListStatusFilter(
+    showSentOnly,
+    onShowSentOnlyChange,
+    Boolean(filter.trim())
+  );
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [pendingDelete, setPendingDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -69,15 +76,6 @@ export default function MyCustomersPanel({
     if (orderNumberDir === 'desc') sorted.reverse();
     return sorted;
   }, [customers, filter, orderNumberDir, shownStatuses]);
-
-  const toggleShownStatus = (id) => {
-    setShownStatuses((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
 
   const toggleOrderNumberSort = (e) => {
     e?.stopPropagation?.();

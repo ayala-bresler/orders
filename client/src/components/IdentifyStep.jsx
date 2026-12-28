@@ -3,6 +3,11 @@ import { confirmNewCustomer, identifyCustomer } from '../api.js';
 import { detectTextDir } from '../utils/textDirection.js';
 import MyCustomersPanel from './MyCustomersPanel.jsx';
 import AdminBrowsePanel from './AdminBrowsePanel.jsx';
+import { IconTruck } from './Icons.jsx';
+
+const SENT_VIEW_SHOW_HINT = 'סינון הרשימה להזמנות שהסטטוס שלהן נשלח בלבד.';
+const SENT_VIEW_HIDE_HINT =
+  'ביטול הצגת הזמנות שנשלחו והצגת שאר ההזמנות מלבד אלו נשלחו';
 
 /**
  * Store home: orders list is the main surface; “הזמנה חדשה” opens a popup form.
@@ -14,6 +19,8 @@ export default function IdentifyStep({ onIdentified, isAdmin = false }) {
   const [phone, setPhone] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [showSentOnly, setShowSentOnly] = useState(false);
+  const sentViewHint = showSentOnly ? SENT_VIEW_HIDE_HINT : SENT_VIEW_SHOW_HINT;
 
   const openNew = () => {
     setError('');
@@ -73,13 +80,25 @@ export default function IdentifyStep({ onIdentified, isAdmin = false }) {
       </div>
 
       <div className="identify-home">
-        <button
-          type="button"
-          className="btn primary identify-new-cta"
-          onClick={openNew}
-        >
-          הזמנה חדשה
-        </button>
+        <div className="identify-home-actions">
+          <button
+            type="button"
+            className="btn primary identify-new-cta"
+            onClick={openNew}
+          >
+            הזמנה חדשה
+          </button>
+          <button
+            type="button"
+            className={`btn identify-sent-toggle${showSentOnly ? ' is-on' : ''}`}
+            onClick={() => setShowSentOnly((v) => !v)}
+            aria-pressed={showSentOnly}
+            aria-label={sentViewHint}
+            title={sentViewHint}
+          >
+            <IconTruck />
+          </button>
+        </div>
 
         <div className="identify-orders-main">
           {isAdmin ? (
@@ -88,6 +107,8 @@ export default function IdentifyStep({ onIdentified, isAdmin = false }) {
               onOpenChange={() => {}}
               showToggle={false}
               onSelected={onIdentified}
+              showSentOnly={showSentOnly}
+              onShowSentOnlyChange={setShowSentOnly}
             />
           ) : (
             <MyCustomersPanel
@@ -96,6 +117,8 @@ export default function IdentifyStep({ onIdentified, isAdmin = false }) {
               showToggle={false}
               variant="main"
               onSelected={onIdentified}
+              showSentOnly={showSentOnly}
+              onShowSentOnlyChange={setShowSentOnly}
             />
           )}
         </div>

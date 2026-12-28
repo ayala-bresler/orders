@@ -15,7 +15,8 @@ import ConfirmDialog from './ConfirmDialog.jsx';
 import { IconTrash } from './Icons.jsx';
 import { formatItemPlateDiameter } from '../utils/orderItemDisplay.js';
 import { detectTextDir } from '../utils/textDirection.js';
-import { rowMatchesStatusFilter, STATUS_ORDER } from '../utils/orderStatus.js';
+import { rowMatchesStatusFilter } from '../utils/orderStatus.js';
+import useOrderListStatusFilter from '../utils/useOrderListStatusFilter.js';
 import BidiText from './BidiText.jsx';
 
 /** Compare manual order numbers: numeric when both are digits, else locale text. */
@@ -46,6 +47,8 @@ export default function AdminBrowsePanel({
   open: openProp,
   onOpenChange,
   showToggle = true,
+  showSentOnly = false,
+  onShowSentOnlyChange,
 }) {
   const [mode, setMode] = useState('customers'); // customers | stores
   const [internalOpen, setInternalOpen] = useState(true);
@@ -63,7 +66,11 @@ export default function AdminBrowsePanel({
   const [error, setError] = useState('');
   const [filter, setFilter] = useState('');
   const [orderNumberDir, setOrderNumberDir] = useState('asc');
-  const [shownStatuses, setShownStatuses] = useState(() => new Set(STATUS_ORDER));
+  const { shownStatuses, toggleShownStatus } = useOrderListStatusFilter(
+    showSentOnly,
+    onShowSentOnlyChange,
+    Boolean(filter.trim())
+  );
   const [newStoreName, setNewStoreName] = useState('');
   const [newStorePassword, setNewStorePassword] = useState('');
   const [createNotice, setCreateNotice] = useState('');
@@ -208,15 +215,6 @@ export default function AdminBrowsePanel({
     if (orderNumberDir === 'desc') sorted.reverse();
     return sorted;
   }, [customers, filter, orderNumberDir, shownStatuses]);
-
-  const toggleShownStatus = (id) => {
-    setShownStatuses((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
 
   const toggleOrderNumberSort = (e) => {
     e?.stopPropagation?.();
