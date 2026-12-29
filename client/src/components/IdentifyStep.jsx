@@ -88,16 +88,21 @@ export default function IdentifyStep({ onIdentified, isAdmin = false }) {
           >
             הזמנה חדשה
           </button>
-          <button
-            type="button"
-            className={`btn identify-sent-toggle${showSentOnly ? ' is-on' : ''}`}
-            onClick={() => setShowSentOnly((v) => !v)}
-            aria-pressed={showSentOnly}
-            aria-label={sentViewHint}
-            title={sentViewHint}
-          >
-            <IconTruck />
-          </button>
+          <span className="identify-sent-toggle-wrap">
+            <button
+              type="button"
+              className={`btn identify-sent-toggle${showSentOnly ? ' is-on' : ''}`}
+              onClick={() => setShowSentOnly((v) => !v)}
+              aria-pressed={showSentOnly}
+              aria-label={sentViewHint}
+              aria-describedby="identify-sent-hint"
+            >
+              <IconTruck />
+            </button>
+            <span id="identify-sent-hint" className="identify-sent-tooltip" role="tooltip">
+              {sentViewHint}
+            </span>
+          </span>
         </div>
 
         <div className="identify-orders-main">

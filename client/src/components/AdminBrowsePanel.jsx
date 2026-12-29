@@ -325,9 +325,19 @@ export default function AdminBrowsePanel({
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               placeholder={
-                mode === 'stores' ? 'חיפוש שם חנות' : 'מספר הזמנה'
+                mode === 'stores'
+                  ? 'חיפוש שם חנות'
+                  : showSentOnly
+                    ? 'חיפוש בכל הרשימה ולא רק מסטטוס נשלח'
+                    : 'מספר הזמנה'
               }
-              aria-label={mode === 'stores' ? 'חיפוש שם חנות' : 'חיפוש לפי מספר הזמנה'}
+              aria-label={
+                mode === 'stores'
+                  ? 'חיפוש שם חנות'
+                  : showSentOnly
+                    ? 'חיפוש בכל הרשימה ולא רק מסטטוס נשלח'
+                    : 'חיפוש לפי מספר הזמנה'
+              }
             />
           </label>
 

@@ -3112,6 +3112,37 @@ button.order-status-icon:disabled {
   filter: brightness(1.06);
   background: #6d4c41;
 }
+.identify-sent-toggle-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.identify-sent-tooltip {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: min(320px, 78vw);
+  padding: 10px 14px;
+  border: 1px solid #cbb8ae;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(36, 31, 31, 0.16);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.12s ease;
+}
+.identify-sent-toggle-wrap:hover .identify-sent-tooltip,
+.identify-sent-toggle:focus-visible + .identify-sent-tooltip {
+  opacity: 1;
+}
 .identify-orders-main {
   flex: 0 0 auto;
   width: 100%;

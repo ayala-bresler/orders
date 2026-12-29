@@ -230,7 +230,11 @@ export default function MyCustomersPanel({
               dir={detectTextDir(filter)}
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              placeholder="מספר הזמנה"
+              placeholder={
+                showSentOnly
+                  ? 'חיפוש בכל הרשימה ולא רק מסטטוס נשלח'
+                  : 'מספר הזמנה'
+              }
             />
           </label>
           {error && <div className="notice error inline">{error}</div>}
